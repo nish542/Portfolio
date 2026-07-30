@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { z } from "zod";
 import { motion } from "motion/react";
-import { Mail, Linkedin, Github, MapPin, Send, Check } from "lucide-react";
+import { Mail, Linkedin, Github, MapPin, Send, Check, Code } from "lucide-react";
 import { GlassCard, MagneticButton, Reveal, Section, SectionHeading } from "./primitives";
-import { EMAIL, GITHUB_URL, LINKEDIN_URL, LOCATION } from "@/lib/portfolio-data";
+import { EMAIL, GITHUB_URL, LINKEDIN_URL, LOCATION, LEETCODE_URL } from "@/lib/portfolio-data";
 
 const schema = z.object({
   name: z.string().trim().min(2, "Please enter your name").max(100, "Name is too long"),
@@ -19,6 +19,7 @@ const RAIL = [
   { icon: Linkedin, label: "LinkedIn", href: LINKEDIN_URL },
   { icon: Github, label: "GitHub", href: GITHUB_URL },
   { icon: MapPin, label: LOCATION, href: null },
+  { icon: Code, label: "LeetCode", href: LEETCODE_URL },
 ];
 
 export function Contact() {

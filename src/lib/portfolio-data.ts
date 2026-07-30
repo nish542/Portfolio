@@ -7,7 +7,8 @@ export const RESUME_URL = resumeUrl;
 export const EMAIL = "nishant.anand542@gmail.com";
 export const GITHUB_USER = "nish542";
 export const GITHUB_URL = `https://github.com/${GITHUB_USER}`;
-export const LINKEDIN_URL = "https://www.linkedin.com/in/nishant-anand-5424b6257";
+export const LINKEDIN_URL = "https://www.linkedin.com/in/nishant-anand-75b544325/";
+export const LEETCODE_URL = "https://leetcode.com/nish542/";
 export const LOCATION = "Bengaluru, India";
 
 export const ROLES = [
@@ -146,7 +147,7 @@ export const EDUCATION = [
 ];
 
 export const ACHIEVEMENTS = [
-  { title: "Hackathon Winner", detail: "First place for an AI-powered product build under a 24-hour deadline." },
+  { title: "Inter-College Competition Winner", detail: "Secured top positions in multiple college-level competitions, including the Figma2Web challenge." },
   { title: "Hackathon Finalist", detail: "Finalist, SecuraHack and ImpactAI hackathons — advanced to final rounds." },
   { title: "200+ DSA Problems", detail: "Consistent problem solving across arrays, graphs, trees and system design basics." },
   { title: "Academic Distinction", detail: "Maintained an 8.61 CGPA while shipping side projects and interning." },
