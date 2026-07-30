@@ -6,8 +6,8 @@ import { SKILLS, SKILL_CATEGORIES } from "@/lib/portfolio-data";
 import { cn } from "@/lib/utils";
 
 export function Skills() {
-  const [filter, setFilter] = useState<string>("All");
-  const visible = filter === "All" ? SKILLS : SKILLS.filter((s) => s.category === filter);
+  const [filter, setFilter] = useState<string>(SKILL_CATEGORIES[0]);
+  const visible = SKILLS.filter((s) => s.category === filter);
 
   return (
     <Section id="skills">
@@ -18,7 +18,7 @@ export function Skills() {
       />
 
       <Reveal className="mb-10 flex flex-wrap justify-center gap-2">
-        {["All", ...SKILL_CATEGORIES].map((cat) => (
+        {SKILL_CATEGORIES.map((cat) => (
           <button
             key={cat}
             type="button"
