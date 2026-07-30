@@ -5,7 +5,7 @@
     "binding": "ASSETS",
     "directory": "../public"
   },
-  "name": "nish542-textify-desktop-projects-porofolio",
+  "name": "nish542-portfolio",
   "compatibility_flags": [
     "nodejs_compat"
   ],

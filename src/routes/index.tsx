@@ -31,7 +31,7 @@ const Contact = lazy(() =>
 );
 const Footer = lazy(() => import("@/components/portfolio/Footer").then((m) => ({ default: m.Footer })));
 
-const TITLE = "Nishant Anand — Full Stack Developer & AI/ML Engineer";
+const TITLE = "Nishant Anand";
 const DESCRIPTION =
   "Portfolio of Nishant Anand, a full stack developer and AI/ML enthusiast in Bengaluru. Zeta graduate intern, BMSCE CS undergrad (8.61 CGPA), builder of Textify, AutoList and TrueScan.";
 

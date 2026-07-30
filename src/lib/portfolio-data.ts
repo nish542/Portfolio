@@ -1,6 +1,6 @@
 import textifyImg from "@/assets/project-textify.jpg";
-import autolistImg from "@/assets/project-autolist.jpg";
-import truescanImg from "@/assets/project-truescan.jpg";
+import autolistImg from "@/assets/project-autolist.png";
+import truescanImg from "@/assets/project-truescan.png";
 import resumeUrl from "@/assets/resume.pdf?url";
 
 export const RESUME_URL = resumeUrl;
@@ -31,15 +31,15 @@ export const NAV_LINKS = [
 ];
 
 export const SUMMARY =
-  "I'm a Computer Science undergraduate at BMS College of Engineering who likes shipping products end to end — from data models and APIs to interfaces people actually enjoy using. Six months at Zeta taught me how real engineering teams build, review and ship. Outside coursework I build AI-powered side projects, grind algorithms, and compete in hackathons.";
+  "I'm a Information Science undergraduate at BMS College of Engineering who likes shipping products end to end — from data models and APIs to interfaces people actually enjoy using. Six months at Zeta taught me how real engineering teams build, review and ship. Outside coursework I build AI-powered side projects, grind algorithms, and compete in hackathons.";
 
 export const STATS = [
   { value: 8.61, suffix: "", decimals: 2, label: "CGPA at BMSCE" },
   { value: 6, suffix: " mo", decimals: 0, label: "Industry experience" },
   { value: 200, suffix: "+", decimals: 0, label: "DSA problems solved" },
   { value: 3, suffix: "+", decimals: 0, label: "Shipped projects" },
-  { value: 1, suffix: "", decimals: 0, label: "Hackathon finalist" },
-  { value: 1, suffix: "", decimals: 0, label: "Hackathon win" },
+  { value: 2, suffix: "", decimals: 0, label: "Hackathon finalist" },
+  { value: 6, suffix: "+", decimals: 0, label: "Projects made" },
 ];
 
 export const SKILL_CATEGORIES = [
@@ -56,30 +56,25 @@ export type SkillCategory = (typeof SKILL_CATEGORIES)[number];
 
 export const SKILLS: { name: string; category: SkillCategory; level: number }[] = [
   { name: "JavaScript", category: "Languages", level: 92 },
-  { name: "TypeScript", category: "Languages", level: 85 },
+  { name: "TypeScript", category: "Languages", level: 80 },
   { name: "Python", category: "Languages", level: 88 },
-  { name: "Java", category: "Languages", level: 80 },
-  { name: "C", category: "Languages", level: 75 },
+  { name: "Java", category: "Languages", level: 90 },
+  { name: "C", category: "Languages", level: 95 },
   { name: "SQL", category: "Languages", level: 82 },
   { name: "React", category: "Frontend", level: 93 },
   { name: "Next.js", category: "Frontend", level: 80 },
-  { name: "Tailwind CSS", category: "Frontend", level: 90 },
   { name: "HTML5 & CSS3", category: "Frontend", level: 94 },
+  { name: "Automation", category: "Backend", level: 90 },
   { name: "Node.js", category: "Backend", level: 87 },
   { name: "Express", category: "Backend", level: 85 },
-  { name: "Flask", category: "Backend", level: 78 },
   { name: "REST APIs", category: "Backend", level: 89 },
   { name: "MongoDB", category: "Database", level: 86 },
   { name: "MySQL", category: "Database", level: 82 },
-  { name: "PostgreSQL", category: "Database", level: 76 },
-  { name: "Firebase", category: "Database", level: 80 },
-  { name: "AWS", category: "Cloud & DevOps", level: 72 },
+  { name: "Azure", category: "Cloud & DevOps", level: 72 },
   { name: "Docker", category: "Cloud & DevOps", level: 74 },
   { name: "Git & GitHub", category: "Cloud & DevOps", level: 91 },
   { name: "CI/CD", category: "Cloud & DevOps", level: 70 },
-  { name: "TensorFlow", category: "AI/ML", level: 72 },
-  { name: "scikit-learn", category: "AI/ML", level: 80 },
-  { name: "Pandas & NumPy", category: "AI/ML", level: 85 },
+  { name: "Jenkins", category: "Cloud & DevOps", level: 70 },
   { name: "NLP", category: "AI/ML", level: 76 },
   { name: "Data Structures", category: "Concepts", level: 90 },
   { name: "Algorithms", category: "Concepts", level: 88 },
@@ -96,12 +91,9 @@ export const EXPERIENCE = [
     period: "6 months",
     location: "Bengaluru, India",
     bullets: [
-      "Built and shipped product features across the stack with React, Node.js and REST APIs.",
-      "Authored reusable, accessible UI components adopted across internal surfaces.",
-      "Improved page performance by trimming render work and optimising API payloads.",
-      "Integrated third-party and internal APIs, handling auth, pagination and error states.",
-      "Participated in agile ceremonies, code reviews and pair debugging with senior engineers.",
-      "Worked with cloud services and CI pipelines for deployment, logging and monitoring.",
+      "Engineered an automated extracts validation pipeline verifying 42 data fields across 150–200 daily payment transactions for the B2B project (e.g., DE48, MCC, MID) following Agile methodology (sprint planning, reviews, retrospectives), eliminating manual reconciliation and improving data accuracy.",
+      "Automated daily execution and report generation via Jenkins CI/CD integration, securely retrieving secrets and API tokens from a vault at deploy time rather than hardcoding credentials; supported backend feature development and mobile application QA testing.",
+      "Built an AI agent using the GPT-4o model (GitHub Models) integrated into production workflows, applying Responsible AI and secure development principles — ensuring API tokens, PATs, and access keys were never committed to source control.",
     ],
   },
 ];
@@ -111,29 +103,29 @@ export const PROJECTS = [
     name: "Textify",
     tagline: "AI text summarisation & NLP toolkit",
     description:
-      "A web app that condenses long-form text into clean summaries, extracts keywords and analyses sentiment through an NLP pipeline behind a responsive React interface.",
+      "Textify is a full-stack web application built with React.js, Node.js, Express.js, and MongoDB that provides AI-powered sentence translation and grammar correction using the GPT-4o model (GitHub Models). It also supports Google OAuth authentication for secure sign-in. The backend is deployed on Render, and the frontend is hosted on Vercel.",
     image: textifyImg,
-    alt: "Textify AI summarisation app interface concept",
-    tech: ["React", "Node.js", "Python", "NLP", "Tailwind CSS"],
-    demo: "https://textify-na.vercel.app",
+    alt: "AI writing assistance and blog publishing platform.",
+    tech: ["React", "Node.js", "MongoDB", "GPT-4o", "Google OAuth"],
+    demo: "https://textify-blog.vercel.app",
     repo: `${GITHUB_URL}/Textify_full`,
   },
   {
     name: "AutoList",
     tagline: "Car marketplace platform",
     description:
-      "Full MERN marketplace for buying and selling cars — authenticated listings, image uploads, filters by make, price and year, and a dashboard for managing your own inventory.",
+      "AutoList is an AI-powered web application built with React.js, FastAPI, and Python that uses BLIP, CLIP, and BERT to generate Amazon-ready product titles, descriptions, and metadata from social media images. It features RESTful APIs for AI inference, with the backend deployed on Azure Container Apps and the frontend on Vercel.",
     image: autolistImg,
-    alt: "AutoList car marketplace app interface concept",
-    tech: ["MongoDB", "Express", "React", "Node.js", "JWT"],
+    alt: "Generates complete product listings from social media posts.",
+    tech: ["React", "FastAPI", "Python", "BLIP", "CLIP", "BERT"],
     demo: "https://auto-list.vercel.app",
     repo: `${GITHUB_URL}/AutoList`,
   },
   {
     name: "TrueScan",
-    tagline: "Fake news detection with ML",
+    tagline: "Detects misinformation in online content and checks the credibility of information using NLP and ML.",
     description:
-      "Classification service that scores news articles for credibility using TF-IDF features and trained ML models, exposed through a Flask API and a React results dashboard.",
+      "TrueScan is an AI-powered misinformation detection platform that analyzes news and online content, provides real-time credibility scores, and explains its predictions through an integrated Chrome extension.",
     image: truescanImg,
     alt: "TrueScan fake news detection dashboard concept",
     tech: ["Python", "Flask", "scikit-learn", "React", "NLP"],
@@ -155,15 +147,15 @@ export const EDUCATION = [
 
 export const ACHIEVEMENTS = [
   { title: "Hackathon Winner", detail: "First place for an AI-powered product build under a 24-hour deadline." },
-  { title: "Hackathon Finalist", detail: "Shortlisted among top teams at an inter-college engineering hackathon." },
-  { title: "200+ DSA Problems", detail: "Consistent problem solving across arrays, graphs, DP and system design basics." },
+  { title: "Hackathon Finalist", detail: "Finalist, SecuraHack and ImpactAI hackathons — advanced to final rounds." },
+  { title: "200+ DSA Problems", detail: "Consistent problem solving across arrays, graphs, trees and system design basics." },
   { title: "Academic Distinction", detail: "Maintained an 8.61 CGPA while shipping side projects and interning." },
 ];
 
 export const TECH_MARQUEE_TOP = [
-  "React", "TypeScript", "Node.js", "Python", "MongoDB", "Tailwind CSS", "Next.js", "Express", "Docker",
+  "React", "TypeScript", "Node.js", "Python", "MongoDB", "Render", "Java", "Express", "Docker",
 ];
 
 export const TECH_MARQUEE_BOTTOM = [
-  "AWS", "PostgreSQL", "Flask", "TensorFlow", "scikit-learn", "Git", "Firebase", "MySQL", "Java",
+  "Azure", "MySQL", "FastAPI", "Jenkins", "C++", "Git", "Automation", "MongoDB", "Java", "NLP", "OOPs", "Algorithms", "CI/CD",
 ];
