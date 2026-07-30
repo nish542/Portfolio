@@ -121,42 +121,75 @@ export function Hero() {
           style={reduced ? undefined : { transform: `translate3d(${parallax.x}px, ${parallax.y}px, 0)` }}
           className="relative mx-auto mt-4 aspect-[4/5] w-full max-w-[38rem]"
         >
-          <div className="absolute left-1/2 top-1/2 h-[78%] w-[78%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-blue/10" />
-          <div className="absolute left-1/2 top-1/2 h-[96%] w-[96%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-brand-blue/12" />
-          <div className="absolute left-1/2 top-1/2 h-[68%] w-[68%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-brand-violet/14" />
+          <motion.div
+            className="absolute left-1/2 top-1/2 z-0 h-[92%] w-[92%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-blue/10"
+            animate={reduced ? undefined : { scale: [1, 1.04, 1] }}
+            transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+          />
+          <div className="absolute left-1/2 top-1/2 z-0 h-[118%] w-[118%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-brand-blue/12" />
+          <div className="absolute left-1/2 top-1/2 z-0 h-[72%] w-[82%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-brand-violet/14" />
 
-          <div className="relative flex h-full items-end justify-center">
-            <img
-              src="public/Nishant.png"
-              alt="Nishant Anand portrait"
-              className="relative z-10 max-h-full w-auto object-contain drop-shadow-[0_30px_60px_rgba(75,85,220,0.22)]"
-              loading="eager"
-            />
+          <div className="absolute inset-0 z-20 flex items-end justify-center">
+            <div
+              className="absolute left-1/2 top-1/2 aspect-square w-[82%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full bg-[radial-gradient(circle_at_50%_30%,rgba(255,255,255,0.9),rgba(127, 154, 250, 0.2)_70%,rgba(136, 160, 247, 0.08)_100%)] ]"
+              style={{ clipPath: "ellipse(75% 90% at 50% 50%)", WebkitClipPath: "ellipse(45% 60% at 50% 50%)",}}
+            >
+              <img
+                src="public/Nishant.png"
+                alt="Nishant Anand portrait"
+                className="absolute bottom-0 left-1/2 h-[100%] w-auto max-w-none -translate-x-1/2 object-contain drop-shadow-[0_28px_48px_rgba(30,44,95,0.3)]"
+                loading="eager"
+              />
+            </div>
           </div>
 
-          <div className="glass-strong absolute left-5 top-20 hidden w-56 rounded-3xl p-4 lg:block">
-            <p className="flex items-center gap-2 text-base font-semibold text-foreground">
-              <GraduationCap className="h-4 w-4 text-brand-violet" aria-hidden />
-              CS Undergrad
-            </p>
-            <p className="mt-1 text-sm text-muted-foreground">BMS College of Engineering</p>
-          </div>
+          <motion.div
+            className="pointer-events-none absolute left-1/2 top-1/2 z-30 hidden h-[108%] w-[108%] -translate-x-1/2 -translate-y-1/2 lg:block"
+            animate={reduced ? undefined : { rotate: 360 }}
+            transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
+          >
+            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[20.5rem]">
+              <motion.div
+                className="glass-strong w-56 rounded-3xl p-4"
+                animate={reduced ? undefined : { rotate: -360 }}
+                transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
+              >
+                <p className="flex items-center gap-2 text-base font-semibold text-foreground">
+                  <GraduationCap className="h-4 w-4 text-brand-violet" aria-hidden />
+                  CS Undergrad
+                </p>
+                <p className="mt-1 text-sm text-muted-foreground">BMS College of Engineering</p>
+              </motion.div>
+            </div>
 
-          <div className="glass-strong absolute right-3 top-42 hidden w-52 rounded-3xl p-4 lg:block">
-            <p className="flex items-center gap-2 text-base font-semibold text-foreground">
-              <BriefcaseBusiness className="h-4 w-4 text-brand-blue" aria-hidden />
-              Graduate Intern
-            </p>
-            <p className="mt-1 text-sm text-muted-foreground">Zeta</p>
-          </div>
+            <div className="absolute left-1/2 top-1/2 -translate-y-1/2 translate-x-[15rem]">
+              <motion.div
+                className="glass-strong w-52 rounded-3xl p-4"
+                animate={reduced ? undefined : { rotate: -360 }}
+                transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
+              >
+                <p className="flex items-center gap-2 text-base font-semibold text-foreground">
+                  <BriefcaseBusiness className="h-4 w-4 text-brand-blue" aria-hidden />
+                  Graduate Intern
+                </p>
+                <p className="mt-1 text-sm text-muted-foreground">Zeta</p>
+              </motion.div>
+            </div>
 
-          <div className="glass-strong absolute bottom-16 left-24 hidden w-60 rounded-3xl p-4 lg:block">
-            <p className="flex items-center gap-2 text-base font-semibold text-foreground">
-              <Heart className="h-4 w-4 text-brand-violet" aria-hidden />
-              Passionate about
-            </p>
-            <p className="mt-1 text-sm text-muted-foreground">AI · Web · Problem Solving</p>
-          </div>
+            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 translate-y-[18.2rem]">
+              <motion.div
+                className="glass-strong w-60 rounded-3xl p-4"
+                animate={reduced ? undefined : { rotate: -360 }}
+                transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
+              >
+                <p className="flex items-center gap-2 text-base font-semibold text-foreground">
+                  <Heart className="h-4 w-4 text-brand-violet" aria-hidden />
+                  Passionate about
+                </p>
+                <p className="mt-1 text-sm text-muted-foreground">AI · Web · Problem Solving</p>
+              </motion.div>
+            </div>
+          </motion.div>
         </motion.div>
       </div>
 

@@ -5,7 +5,7 @@ import { t as motion } from "../_libs/motion.mjs";
 import { a as Section, c as Typewriter, i as Reveal, l as cn, n as GlassCard, o as SectionHeading, r as MagneticButton, t as CountUp } from "./primitives-BqT_aJ0J.mjs";
 import { _ as SUMMARY, f as RESUME_URL, g as STATS, l as LOCATION, p as ROLES, u as NAV_LINKS } from "./portfolio-data-Bml8V9iL.mjs";
 import { C as ArrowDown, _ as CodeXml, a as Rocket, c as Mail, d as GraduationCap, h as Download, n as Trophy, o as Menu, s as MapPin, t as X, u as Heart, x as BriefcaseBusiness } from "../_libs/lucide-react.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/routes-DMsHuU90.js
+//#region node_modules/.nitro/vite/services/ssr/assets/routes-C8hQY7Y3.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 function Nav() {
@@ -232,7 +232,7 @@ function Hero() {
 		className: "relative flex min-h-screen items-center overflow-hidden px-5 pt-28 pb-16 sm:px-8",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ParticleField, { className: "absolute inset-0 h-full w-full opacity-40" }),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "pointer-events-none absolute -left-24 top-20 h-80 w-80 rounded-full bg-brand-violet/8 blur-3xl" }),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "pointer-events-none absolute -left-24 top-10 h-80 w-80 rounded-full bg-brand-violet/8 blur-3xl" }),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "pointer-events-none absolute -right-28 top-32 h-96 w-96 rounded-full bg-brand-blue/10 blur-3xl" }),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "relative mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-[1.05fr_1fr]",
@@ -268,7 +268,7 @@ function Hero() {
 								duration: .75,
 								delay: .08
 							},
-							className: "mt-6 text-[2.8rem] leading-[1.02] font-bold tracking-tight text-foreground sm:text-6xl lg:text-7xl",
+							className: "mt-6 text-[2.8rem] leading-[1.02] font-bold tracking-tight text-foreground sm:text-4.5xl lg:text-7xl",
 							children: [
 								"Hi, I'm",
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("br", {}),
@@ -310,7 +310,7 @@ function Hero() {
 								duration: .7,
 								delay: .28
 							},
-							className: "mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-[1.35rem] sm:leading-9",
+							className: "mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-[1.05rem] sm:leading-9",
 							children: "I build fast, thoughtful web products — full stack interfaces backed by clean APIs and a healthy obsession with AI/ML. Currently a CS undergrad at BMSCE, previously a graduate intern at Zeta."
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(motion.div, {
@@ -426,56 +426,113 @@ function Hero() {
 					style: reduced ? void 0 : { transform: `translate3d(${parallax.x}px, ${parallax.y}px, 0)` },
 					className: "relative mx-auto mt-4 aspect-[4/5] w-full max-w-[38rem]",
 					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "absolute left-1/2 top-1/2 h-[78%] w-[78%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-blue/10" }),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "absolute left-1/2 top-1/2 h-[96%] w-[96%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-brand-blue/12" }),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "absolute left-1/2 top-1/2 h-[68%] w-[68%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-brand-violet/14" }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.div, {
+							className: "absolute left-1/2 top-1/2 z-0 h-[92%] w-[92%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-blue/10",
+							animate: reduced ? void 0 : { scale: [
+								1,
+								1.04,
+								1
+							] },
+							transition: {
+								duration: 8,
+								repeat: Infinity,
+								ease: "easeInOut"
+							}
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "absolute left-1/2 top-1/2 z-0 h-[118%] w-[118%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-brand-blue/12" }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "absolute left-1/2 top-1/2 z-0 h-[82%] w-[82%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-brand-violet/14" }),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "relative flex h-full items-end justify-center",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-								src: "/Nishant.png",
-								alt: "Nishant Anand portrait",
-								className: "relative z-10 max-h-full w-auto object-contain drop-shadow-[0_30px_60px_rgba(75,85,220,0.22)]",
-								loading: "eager"
+							className: "absolute inset-0 z-20",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "absolute left-1/2 top-1/2 aspect-square w-[82%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full bg-[radial-gradient(circle_at_50%_30%,rgba(255,255,255,0.9),rgba(124,153,255,0.2)_70%,rgba(124,153,255,0.08)_100%)] shadow-[0_30px_80px_-35px_rgba(76,105,255,0.45)]",
+								style: {
+									clipPath: "circle(50% at 50% 50%)",
+									WebkitClipPath: "circle(50% at 50% 50%)"
+								},
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+									src: "/Nishant.png",
+									alt: "Nishant Anand portrait",
+									className: "absolute bottom-0 left-1/2 h-[102%] w-auto max-w-none -translate-x-1/2 object-contain drop-shadow-[0_28px_48px_rgba(30,44,95,0.3)]",
+									loading: "eager"
+								})
 							})
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "glass-strong absolute left-4 top-20 hidden w-56 rounded-3xl p-4 lg:block",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-								className: "flex items-center gap-2 text-base font-semibold text-foreground",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(GraduationCap, {
-									className: "h-4 w-4 text-brand-violet",
-									"aria-hidden": true
-								}), "CS Undergrad"]
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								className: "mt-1 text-sm text-muted-foreground",
-								children: "BMS College of Engineering"
-							})]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "glass-strong absolute right-2 top-42 hidden w-52 rounded-3xl p-4 lg:block",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-								className: "flex items-center gap-2 text-base font-semibold text-foreground",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BriefcaseBusiness, {
-									className: "h-4 w-4 text-brand-blue",
-									"aria-hidden": true
-								}), "Graduate Intern"]
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								className: "mt-1 text-sm text-muted-foreground",
-								children: "Zeta"
-							})]
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "glass-strong absolute bottom-16 left-24 hidden w-60 rounded-3xl p-4 lg:block",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-								className: "flex items-center gap-2 text-base font-semibold text-foreground",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Heart, {
-									className: "h-4 w-4 text-brand-violet",
-									"aria-hidden": true
-								}), "Passionate about"]
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								className: "mt-1 text-sm text-muted-foreground",
-								children: "AI · Web · Problem Solving"
-							})]
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(motion.div, {
+							className: "pointer-events-none absolute left-1/2 top-1/2 z-30 hidden h-[108%] w-[108%] -translate-x-1/2 -translate-y-1/2 lg:block",
+							animate: reduced ? void 0 : { rotate: 360 },
+							transition: {
+								duration: 30,
+								repeat: Infinity,
+								ease: "linear"
+							},
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[20.5rem]",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(motion.div, {
+										className: "glass-strong w-56 rounded-3xl p-4",
+										animate: reduced ? void 0 : { rotate: -360 },
+										transition: {
+											duration: 30,
+											repeat: Infinity,
+											ease: "linear"
+										},
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+											className: "flex items-center gap-2 text-base font-semibold text-foreground",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(GraduationCap, {
+												className: "h-4 w-4 text-brand-violet",
+												"aria-hidden": true
+											}), "CS Undergrad"]
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+											className: "mt-1 text-sm text-muted-foreground",
+											children: "BMS College of Engineering"
+										})]
+									})
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "absolute left-1/2 top-1/2 -translate-y-1/2 translate-x-[15rem]",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(motion.div, {
+										className: "glass-strong w-52 rounded-3xl p-4",
+										animate: reduced ? void 0 : { rotate: -360 },
+										transition: {
+											duration: 30,
+											repeat: Infinity,
+											ease: "linear"
+										},
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+											className: "flex items-center gap-2 text-base font-semibold text-foreground",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BriefcaseBusiness, {
+												className: "h-4 w-4 text-brand-blue",
+												"aria-hidden": true
+											}), "Graduate Intern"]
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+											className: "mt-1 text-sm text-muted-foreground",
+											children: "Zeta"
+										})]
+									})
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "absolute left-1/2 top-1/2 -translate-x-1/2 translate-y-[18.2rem]",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(motion.div, {
+										className: "glass-strong w-60 rounded-3xl p-4",
+										animate: reduced ? void 0 : { rotate: -360 },
+										transition: {
+											duration: 30,
+											repeat: Infinity,
+											ease: "linear"
+										},
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+											className: "flex items-center gap-2 text-base font-semibold text-foreground",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Heart, {
+												className: "h-4 w-4 text-brand-violet",
+												"aria-hidden": true
+											}), "Passionate about"]
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+											className: "mt-1 text-sm text-muted-foreground",
+											children: "AI · Web · Problem Solving"
+										})]
+									})
+								})
+							]
 						})
 					]
 				})]
