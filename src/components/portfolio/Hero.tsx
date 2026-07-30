@@ -1,22 +1,12 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowDown, Download, Mail, Rocket, MapPin } from "lucide-react";
+import { ArrowDown, BriefcaseBusiness, Code2, Download, Heart, Mail, MapPin, Trophy, GraduationCap, Rocket } from "lucide-react";
 import { MagneticButton, Typewriter } from "./primitives";
 import { ParticleField } from "./Background";
 import { ROLES, RESUME_URL, LOCATION } from "@/lib/portfolio-data";
 
-const ORBIT = [
-  { label: "React", ring: 0, angle: 0 },
-  { label: "TS", ring: 0, angle: 120 },
-  { label: "Node", ring: 0, angle: 240 },
-  { label: "Py", ring: 1, angle: 60 },
-  { label: "AWS", ring: 1, angle: 180 },
-  { label: "DB", ring: 1, angle: 300 },
-];
-
 export function Hero() {
   const reduced = useReducedMotion();
-  const ref = useRef<HTMLDivElement>(null);
   const [parallax, setParallax] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
@@ -31,15 +21,13 @@ export function Hero() {
   }, [reduced]);
 
   return (
-    <section
-      id="hero"
-      ref={ref}
-      className="relative flex min-h-screen items-center overflow-hidden px-5 pt-28 pb-16 sm:px-8"
-    >
-      <ParticleField className="absolute inset-0 h-full w-full opacity-70" />
+    <section id="hero" className="relative flex min-h-screen items-center overflow-hidden px-5 pt-28 pb-16 sm:px-8">
+      <ParticleField className="absolute inset-0 h-full w-full opacity-40" />
+      <div className="pointer-events-none absolute -left-24 top-10 h-80 w-80 rounded-full bg-brand-violet/8 blur-3xl" />
+      <div className="pointer-events-none absolute -right-28 top-32 h-96 w-96 rounded-full bg-brand-blue/10 blur-3xl" />
 
-      <div className="relative mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-[1.15fr_1fr]">
-        <div>
+      <div className="relative mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-[1.05fr_1fr]">
+        <div className="relative z-10">
           <motion.span
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -54,25 +42,27 @@ export function Hero() {
             initial={{ opacity: 0, y: 26 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.08 }}
-            className="mt-6 text-5xl font-bold leading-[1.02] tracking-tight text-foreground sm:text-6xl lg:text-7xl"
+            className="mt-6 text-[2.8rem] leading-[1.02] font-bold tracking-tight text-foreground sm:text-4.5xl lg:text-7xl"
           >
-            Nishant <span className="shimmer-text">Anand</span>
+            Hi, I&apos;m
+            <br />
+            <span className="shimmer-text">Nishant Anand</span>
           </motion.h1>
 
           <motion.p
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.18 }}
-            className="mt-5 font-display text-xl font-semibold sm:text-2xl"
+            className="mt-5 font-display text-3xl font-semibold"
           >
-            <Typewriter words={ROLES} />
+            <Typewriter words={ROLES} className="text-brand-blue" />
           </motion.p>
 
           <motion.p
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.28 }}
-            className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg"
+            className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-[1.05rem] sm:leading-9"
           >
             I build fast, thoughtful web products — full stack interfaces backed by clean APIs and a
             healthy obsession with AI/ML. Currently a CS undergrad at BMSCE, previously a graduate
@@ -87,7 +77,7 @@ export function Hero() {
           >
             <MagneticButton href="#projects">
               <Rocket className="h-4 w-4" aria-hidden />
-              View Projects
+              View My Work
             </MagneticButton>
             <MagneticButton href={RESUME_URL} download variant="ghost">
               <Download className="h-4 w-4" aria-hidden />
@@ -95,8 +85,32 @@ export function Hero() {
             </MagneticButton>
             <MagneticButton href="#contact" variant="ghost">
               <Mail className="h-4 w-4" aria-hidden />
-              Contact
+              Contact Me
             </MagneticButton>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.46 }}
+            className="glass mt-8 grid grid-cols-2 gap-3 rounded-3xl p-4 sm:grid-cols-4 sm:gap-0 sm:p-5"
+          >
+            {[
+              { icon: Code2, value: "3+", label: "Projects" },
+              { icon: Trophy, value: "2", label: "Awards" },
+              { icon: Heart, value: "300+", label: "Commits" },
+              { icon: Rocket, value: "1000+", label: "Hours of Code" },
+            ].map((item, i) => (
+              <div key={item.label} className="flex items-center gap-3 sm:justify-center">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-violet/10 text-brand-violet">
+                  <item.icon className="h-4 w-4" aria-hidden />
+                </span>
+                <div className={i > 0 ? "sm:border-l sm:border-border/70 sm:pl-4" : ""}>
+                  <p className="text-lg font-bold text-foreground">{item.value}</p>
+                  <p className="text-xs text-muted-foreground">{item.label}</p>
+                </div>
+              </div>
+            ))}
           </motion.div>
         </div>
 
@@ -104,37 +118,45 @@ export function Hero() {
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.9, delay: 0.2 }}
-          style={{ transform: `translate3d(${parallax.x}px, ${parallax.y}px, 0)` }}
-          className="relative mx-auto hidden aspect-square w-full max-w-md lg:block"
+          style={reduced ? undefined : { transform: `translate3d(${parallax.x}px, ${parallax.y}px, 0)` }}
+          className="relative mx-auto mt-4 aspect-[4/5] w-full max-w-[38rem]"
         >
-          <div className="absolute inset-8 animate-blob bg-[var(--gradient-soft)] blur-2xl" />
-          <div className="glass-strong absolute inset-16 flex items-center justify-center rounded-full animate-glow-pulse">
-            <span className="font-display text-4xl font-bold text-gradient">NA</span>
+          <div className="absolute left-1/2 top-1/2 h-[78%] w-[78%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-blue/10" />
+          <div className="absolute left-1/2 top-1/2 h-[96%] w-[96%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-brand-blue/12" />
+          <div className="absolute left-1/2 top-1/2 h-[68%] w-[68%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-brand-violet/14" />
+
+          <div className="relative flex h-full items-end justify-center">
+            <img
+              src="public/Nishant.png"
+              alt="Nishant Anand portrait"
+              className="relative z-10 max-h-full w-auto object-contain drop-shadow-[0_30px_60px_rgba(75,85,220,0.22)]"
+              loading="eager"
+            />
           </div>
-          {[0, 1].map((ring) => (
-            <motion.div
-              key={ring}
-              className="absolute rounded-full border border-brand-blue/20"
-              style={{ inset: ring === 0 ? "3rem" : "0rem" }}
-              animate={reduced ? undefined : { rotate: ring === 0 ? 360 : -360 }}
-              transition={{ duration: ring === 0 ? 28 : 40, repeat: Infinity, ease: "linear" }}
-            >
-              {ORBIT.filter((o) => o.ring === ring).map((o) => (
-                <div
-                  key={o.label}
-                  className="absolute left-1/2 top-1/2 h-0 w-0"
-                  style={{ transform: `rotate(${o.angle}deg) translateY(-${ring === 0 ? 8.5 : 12}rem)` }}
-                >
-                  <div
-                    className="glass flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-2xl text-xs font-semibold text-brand-violet"
-                    style={{ transform: `translate(-50%, -50%) rotate(${ring === 0 ? -o.angle : -o.angle}deg)` }}
-                  >
-                    {o.label}
-                  </div>
-                </div>
-              ))}
-            </motion.div>
-          ))}
+
+          <div className="glass-strong absolute left-5 top-20 hidden w-56 rounded-3xl p-4 lg:block">
+            <p className="flex items-center gap-2 text-base font-semibold text-foreground">
+              <GraduationCap className="h-4 w-4 text-brand-violet" aria-hidden />
+              CS Undergrad
+            </p>
+            <p className="mt-1 text-sm text-muted-foreground">BMS College of Engineering</p>
+          </div>
+
+          <div className="glass-strong absolute right-3 top-42 hidden w-52 rounded-3xl p-4 lg:block">
+            <p className="flex items-center gap-2 text-base font-semibold text-foreground">
+              <BriefcaseBusiness className="h-4 w-4 text-brand-blue" aria-hidden />
+              Graduate Intern
+            </p>
+            <p className="mt-1 text-sm text-muted-foreground">Zeta</p>
+          </div>
+
+          <div className="glass-strong absolute bottom-16 left-24 hidden w-60 rounded-3xl p-4 lg:block">
+            <p className="flex items-center gap-2 text-base font-semibold text-foreground">
+              <Heart className="h-4 w-4 text-brand-violet" aria-hidden />
+              Passionate about
+            </p>
+            <p className="mt-1 text-sm text-muted-foreground">AI · Web · Problem Solving</p>
+          </div>
         </motion.div>
       </div>
 
