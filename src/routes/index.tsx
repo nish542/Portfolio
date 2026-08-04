@@ -6,6 +6,7 @@ import { About } from "@/components/portfolio/About";
 import { AuroraBackground } from "@/components/portfolio/Background";
 import { GlowCursor, ScrollProgress } from "@/components/portfolio/Chrome";
 import { EMAIL, GITHUB_URL, LINKEDIN_URL } from "@/lib/portfolio-data";
+import { Analytics } from "@vercel/analytics/next"
 
 const Skills = lazy(() => import("@/components/portfolio/Skills").then((m) => ({ default: m.Skills })));
 const Experience = lazy(() =>
