@@ -91,6 +91,7 @@ function Index() {
           <Footer />
         </Suspense>
       </main>
+      <Analytics />
     </>
   );
 }
